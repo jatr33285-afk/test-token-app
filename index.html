@@ -1,1 +1,65 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TEST Token Wallet Connect</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f4f8;
+      padding: 25px;
+      text-align: center;
+    }
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      max-width: 400px;
+      margin: 40px auto;
+    }
+    button {
+      padding: 14px 22px;
+      background: #1769ff;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    #status {
+      overflow-wrap: anywhere;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>TEST Token Wallet</h2>
+    <p>Connect your OKX TRON wallet</p>
+    <button id="connect">Connect Wallet</button>
+    <div id="status">Wallet not connected</div>
+  </div>
+
+  <script type="module">
+    import { OkxWalletAdapter } from
+      "https://esm.sh/@tronweb3/tronwallet-adapter-okxwallet@1.2.0?bundle";
+
+    const status = document.getElementById("status");
+    const button = document.getElementById("connect");
+
+    button.addEventListener("click", async () => {
+      try {
+        status.textContent = "Connecting...";
+        const adapter = new OkxWalletAdapter();
+        await adapter.connect();
+
+        status.textContent =
+          "Connected: " + (adapter.address || "Address unavailable");
+      } catch (error) {
+        status.textContent = "Connection failed: " + error.message;
+      }
+    });
+  </script>
+</body>
+</html>
